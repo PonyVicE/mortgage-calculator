@@ -1,0 +1,40 @@
+stages:
+  - lint
+  - test
+  - build
+  - deploy
+
+default:
+  tags:
+    - prod
+
+lint:
+  stage: lint
+  script:
+    - python3 -m venv venv
+    - . venv/bin/activate
+    - pip install -r requirements.txt
+    - flake8 mortgage.py main.py tests --exclude venv
+
+test:
+  stage: test
+  script:
+    - python3 -m venv venv
+    - . venv/bin/activate
+    - pip install -r requirements.txt
+    - pytest -v tests
+
+build:
+  stage: build
+  script:
+    - docker build -t mortgage-calculator:$CI_COMMIT_SHORT_SHA -t mortgage-calculator:latest .
+
+deploy:
+  stage: deploy
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main"
+  script:
+    - mkdir -p $DEPLOY_DIR
+    - rm -rf $DEPLOY_DIR/*
+    - cp -r mortgage.py main.py Dockerfile requirements.txt $DEPLOY_DIR/
+    - docker build -t mortgage-calculator:latest $DEPLOY_DIR
