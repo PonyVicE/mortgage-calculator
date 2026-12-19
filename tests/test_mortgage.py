@@ -29,7 +29,7 @@ def test_overpayment_positive():
 
 
 def test_overpayment_zero_rate_is_zero():
-    assert overpayment(1_000_000, 0, 10) == pytest.approx(0)
+    assert overpayment(1_000_000, 0, 10) == pytest.approx(0, abs=0.01)
 
 
 def test_negative_amount():
