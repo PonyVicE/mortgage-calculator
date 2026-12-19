@@ -1,0 +1,47 @@
+name: CI/CD
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  lint:
+    runs-on: [self-hosted, prod]
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 -m venv venv
+          . venv/bin/activate
+          pip install -r requirements.txt
+          flake8 mortgage.py main.py tests --exclude venv
+
+  test:
+    needs: lint
+    runs-on: [self-hosted, prod]
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 -m venv venv
+          . venv/bin/activate
+          pip install -r requirements.txt
+          pytest -v tests
+
+  build:
+    needs: test
+    runs-on: [self-hosted, prod]
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t mortgage-calculator:${{ github.sha }} -t mortgage-calculator:latest .
+
+  deploy:
+    needs: build
+    runs-on: [self-hosted, prod]
+    env:
+      DEPLOY_DIR: ${{ vars.DEPLOY_DIR }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p $DEPLOY_DIR
+          rm -rf $DEPLOY_DIR/*
+          cp -r mortgage.py main.py Dockerfile requirements.txt $DEPLOY_DIR/
+          docker build -t mortgage-calculator:latest $DEPLOY_DIR
