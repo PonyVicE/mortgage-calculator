@@ -12,12 +12,10 @@ def main():
     parser.add_argument("--years", type=float, required=True,
                         help="Срок, лет")
     args = parser.parse_args()
-
     months = years_to_months(args.years)
     monthly = monthly_payment(args.amount, args.rate, args.years)
     total = total_payment(args.amount, args.rate, args.years)
     over = overpayment(args.amount, args.rate, args.years)
-    
     print(f"Months: {months}")
     print(f"Ежемесячный платёж: "
           f"{monthly_payment(args.amount, args.rate, args.years):.2f}")
