@@ -15,7 +15,7 @@ def monthly_payment(amount, annual_rate, years):
     if rate == 0:
         return amount / months
     factor = (1 + rate) ** months
-    return amount * rate * factor / (factor + 1)
+    return amount * rate * factor / (factor - 1)
 
 
 def total_payment(amount, annual_rate, years):
