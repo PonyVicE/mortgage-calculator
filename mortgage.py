@@ -15,7 +15,7 @@ def monthly_payment(amount, annual_rate, years):
     if rate == 0:
         return amount / months
     factor = (1 + rate) ** months
-    return amount * rate * factor / (factor + 1)
+    return amount * rate * factor / (factor - 1)
 
 
 def total_payment(amount, annual_rate, years):
@@ -27,3 +27,8 @@ def total_payment(amount, annual_rate, years):
 def overpayment(amount, annual_rate, years):
     """Переплата по кредиту."""
     return total_payment(amount, annual_rate, years) - amount
+
+def years_to_months(years: int | float) -> int:
+    if isinstance(years, bool) or years <= 0:
+        raise ValueError("years must be positive")
+    return int(round(years * 12))

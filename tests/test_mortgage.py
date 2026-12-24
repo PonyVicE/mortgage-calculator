@@ -6,7 +6,7 @@ import pytest
 sys.path.insert(0, os.path.dirname(os.path.dirname(__file__)))
 
 from mortgage import (monthly_payment, overpayment,  # noqa: E402
-                      total_payment)
+                      total_payment, years_to_months)
 
 
 def test_monthly_payment_known_value():
@@ -45,3 +45,6 @@ def test_negative_rate():
 def test_zero_years():
     with pytest.raises(ValueError):
         monthly_payment(1_000_000, 10, 0)
+
+def test_years_to_months():
+    assert years_to_months(10) == 120
