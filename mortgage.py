@@ -28,6 +28,7 @@ def overpayment(amount, annual_rate, years):
     """Переплата по кредиту."""
     return total_payment(amount, annual_rate, years) - amount
 
+
 def years_to_months(years: int | float) -> int:
     if isinstance(years, bool) or years <= 0:
         raise ValueError("years must be positive")

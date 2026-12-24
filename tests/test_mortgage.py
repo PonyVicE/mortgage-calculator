@@ -46,5 +46,6 @@ def test_zero_years():
     with pytest.raises(ValueError):
         monthly_payment(1_000_000, 10, 0)
 
+
 def test_years_to_months():
     assert years_to_months(10) == 120
